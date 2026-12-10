@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>หน้าครู – แข่งกดปุ่ม</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main style="max-width:800px">
+  <h1>หน้าครู – แข่งกดปุ่ม</h1>
+  <p class="msg">นักเรียนเปิด <b id="url"></b> แล้วใส่รหัสห้อง</p>
+  <div class="big" id="code">----</div>
+  <p class="msg" id="players">ผู้เข้าร่วม: 0 คน</p>
+  <div class="row">
+    <button id="start" style="flex:1">เริ่มรอบ</button>
+    <button id="reset" style="flex:1;background:var(--card);color:var(--fg)">รีเซ็ต</button>
+  </div>
+  <div id="ranks"></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+$('url').textContent = location.host;
+const ws = new WebSocket(`${location.protocol === 'https:' ? 'wss' : 'ws'}://${location.host}/ws`);
+ws.onopen = () => ws.send(JSON.stringify({ type: 'host' }));
+ws.onmessage = (ev) => {
+  const m = JSON.parse(ev.data);
+  if (m.type !== 'state') return;
+  $('code').textContent = m.code;
+  $('players').textContent = `ผู้เข้าร่วม: ${m.players.length} คน` + (m.players.length ? ` (${m.players.join(', ')})` : '');
+  $('ranks').replaceChildren(...m.presses.map((p, i) => {
+    const d = document.createElement('div');
+    d.className = 'card rank';
+    d.innerHTML = `<b>${i + 1}</b>`;
+    const s = document.createElement('span'); s.textContent = p.name;
+    const t = document.createElement('small'); t.textContent = p.ms + ' ms';
+    d.append(s, t);
+    return d;
+  }));
+};
+$('start').onclick = () => ws.send(JSON.stringify({ type: 'start' }));
+$('reset').onclick = () => ws.send(JSON.stringify({ type: 'reset' }));
+</script>
+</body>
+</html>

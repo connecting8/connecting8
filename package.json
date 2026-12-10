@@ -1,0 +1,14 @@
+{
+  "name": "connecting8",
+  "version": "0.1.0",
+  "description": "แอปช่วยจัดการงานนักเรียน + โหมดแข่งกดปุ่มในห้องเรียน",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

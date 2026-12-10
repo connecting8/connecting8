@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0f172a">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg">
+<title>Connecting8</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<main>
+  <section id="tab-tasks">
+    <h1>งานของฉัน</h1>
+    <form id="task-form" class="row">
+      <input id="task-title" placeholder="เพิ่มงาน เช่น ส่งรายงานวิทย์" required>
+      <input id="task-due" type="date" style="width:150px">
+      <button>เพิ่ม</button>
+    </form>
+    <div id="task-list"></div>
+  </section>
+
+  <section id="tab-buzz" class="hidden">
+    <h1>แข่งกดปุ่ม</h1>
+    <form id="join-form">
+      <div class="row"><input id="join-code" inputmode="numeric" placeholder="รหัสห้อง 4 หลัก" required></div>
+      <div class="row"><input id="join-name" placeholder="ชื่อของคุณ" maxlength="20" required></div>
+      <button style="width:100%">เข้าห้อง</button>
+    </form>
+    <div id="play" class="hidden">
+      <p class="msg" id="buzz-status"></p>
+      <button id="buzz" disabled>กด!</button>
+      <p class="msg" id="buzz-result"></p>
+    </div>
+    <p class="msg" id="join-error"></p>
+  </section>
+</main>
+<nav>
+  <button data-tab="tasks" class="on">📝 งาน</button>
+  <button data-tab="buzz">⚡ แข่งกดปุ่ม</button>
+</nav>
+<script type="module" src="/app.js"></script>
+</body>
+</html>
