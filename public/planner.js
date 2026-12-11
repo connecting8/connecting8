@@ -1,9 +1,9 @@
 import {
   todayLabel, groupHomework, groupBring, bringProgress, clearBring, dueLabel,
-  DEFAULT_SUBJECTS, migrate,
+  DEFAULT_SUBJECTS, migrate, uid,
 } from './logic.js';
 
-const KEY = 'c8.items.v2', SUBJ = 'c8.subjects', OLD = 'c8.tasks';
+const KEY = 'c8.items.v2', SUBJ = 'c8.subjects', OLD = 'c8.tasks', UPD = 'c8.updatedAt';
 const $ = (id) => document.getElementById(id);
 const CHECK = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M3 7.5l2.7 2.7L11 4.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -16,7 +16,19 @@ export function initPlanner() {
   if (!items) items = migrate(read(OLD, []));
   let subjects = read(SUBJ, DEFAULT_SUBJECTS);
   let tab = 'homework', filter = null, editing = null, formType = 'homework', formSubject = '', formDir = 'to';
-  const save = () => { localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(SUBJ, JSON.stringify(subjects)); };
+  let updatedAt = Number(localStorage.getItem(UPD)) || (items.length ? Date.now() : 0);
+  const persist = () => {
+    localStorage.setItem(KEY, JSON.stringify(items)); localStorage.setItem(SUBJ, JSON.stringify(subjects));
+    localStorage.setItem(UPD, String(updatedAt));
+  };
+  const api = {
+    onChange: () => {},
+    getDoc: () => ({ items, subjects, updatedAt }),
+    setDoc: (d) => { // ข้อมูลจากเซิร์ฟเวอร์ทับเครื่องนี้ (ไม่ต้องส่งกลับ)
+      items = d.items || []; subjects = d.subjects || subjects; updatedAt = d.updatedAt || 0; persist(); render();
+    },
+  };
+  const save = () => { updatedAt = Date.now(); persist(); api.onChange(); };
   const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 
   function row(it, now) {
@@ -124,9 +136,11 @@ export function initPlanner() {
     };
     if (!data.title) return;
     if (editing) Object.assign(editing, data);
-    else items.push({ id: crypto.randomUUID(), done: false, source: 'self', ...data });
+    else items.push({ id: uid(), done: false, source: 'self', ...data });
     tab = formType; save(); closeSheet(); render();
   });
 
+  persist();
   render();
+  return api;
 }

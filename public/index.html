@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#F0FAF2">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Connecting8">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
 <title>Connecting8</title>
@@ -16,7 +19,7 @@
   <div id="view-list">
     <div class="top">
       <div><small id="today"></small><h1 id="title"></h1></div>
-      <button class="icon-btn" id="open-buzz" aria-label="แข่งกดปุ่ม">⚡</button>
+      <div class="actions"><button class="icon-btn" id="open-settings" aria-label="วิดเจ็ตและซิงก์">⚙️</button><button class="icon-btn" id="open-buzz" aria-label="แข่งกดปุ่ม">⚡</button></div>
     </div>
     <div class="seg" id="seg">
       <button data-tab="homework" class="on">การบ้าน</button>
@@ -68,6 +71,26 @@
     <label class="switch-row"><span>แสดงบนวิดเจ็ต</span><input type="checkbox" id="f-widget"></label>
     <button type="button" class="del hidden" id="delete">ลบรายการ</button>
   </form>
+</div>
+<div class="sheet hidden" id="settings">
+  <div class="wrap">
+    <header><b>วิดเจ็ตและซิงก์</b><button type="button" class="save" id="close-settings">ปิด</button></header>
+    <p class="msg" id="sync-status" style="margin-top:0"></p>
+    <div class="field"><label>รหัสซิงก์ของคุณ (เป็นความลับ อย่าส่งให้คนอื่น)</label><input id="sync-key" readonly></div>
+    <button type="button" id="copy-script" style="width:100%">คัดลอกสคริปต์วิดเจ็ต (Scriptable)</button>
+    <p class="msg" id="copy-msg"></p>
+    <ol class="steps">
+      <li>ติดตั้งแอป <b>Scriptable</b> (ฟรี) จาก App Store</li>
+      <li>เปิดหน้านี้จาก <b>iPhone</b> ผ่านที่อยู่ที่ iPhone เข้าถึงได้ แล้วกดปุ่มด้านบนเพื่อคัดลอกสคริปต์</li>
+      <li>ใน Scriptable กด + วางสคริปต์ ตั้งชื่อ เช่น Connecting8</li>
+      <li>หน้าโฮม กดค้างที่ว่าง → + → Scriptable → เลือกขนาด → แตะวิดเจ็ต → Script เลือกสคริปต์ที่สร้าง</li>
+      <li>ช่อง Parameter: เว้นว่าง = การบ้าน, พิมพ์ <code>bring</code> = ของที่ต้องเอาไป</li>
+    </ol>
+    <details class="field"><summary>ข้อความสคริปต์ (ถ้ากดคัดลอกไม่ได้)</summary><textarea id="script-text" readonly></textarea></details>
+    <div class="field"><label>ใช้รหัสจากเครื่องอื่น (ข้อมูลบนเครื่องนี้จะถูกแทนที่)</label>
+      <div class="two"><input id="link-key" placeholder="วางรหัสซิงก์"><button type="button" id="link-btn" style="width:auto">เชื่อมต่อ</button></div>
+      <p class="msg" id="link-msg"></p></div>
+  </div>
 </div>
 <script type="module" src="/app.js"></script>
 </body>

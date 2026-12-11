@@ -82,3 +82,12 @@ button{cursor:pointer;background:var(--acc);color:#fff;font-weight:600;border-ra
 .card span{flex:1}.card small{color:var(--sub)}
 .big{font-size:5rem;font-weight:800;letter-spacing:.2em;color:var(--acc);text-align:center}
 .rank{font-size:1.6rem}.rank b{color:var(--acc)}
+
+.actions{display:flex;gap:8px}
+.sheet .wrap{max-width:480px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 20px 40px}
+.sheet .wrap header button{background:none}
+.steps{padding-left:20px;line-height:1.7;font-size:14px;color:var(--ink)}
+.steps code{background:var(--chip);padding:1px 6px;border-radius:6px}
+details summary{cursor:pointer;color:var(--sub);font-size:13px}
+details textarea{margin-top:8px;font-size:11px;min-height:160px}
+button{white-space:nowrap}

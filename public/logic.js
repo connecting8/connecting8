@@ -77,3 +77,35 @@ export function migrate(oldTasks) {
     note: '', done: !!t.done, widget: false, source: t.source || 'self',
   }));
 }
+
+// รหัสสุ่ม ใช้ getRandomValues เพราะ crypto.randomUUID ใช้ไม่ได้บนหน้า http (ไม่ใช่ localhost)
+export function uid(bytes = 8) {
+  const a = new Uint8Array(bytes);
+  globalThis.crypto.getRandomValues(a);
+  return [...a].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+// ข้อมูลย่อสำหรับวิดเจ็ต: การบ้านที่ยังไม่เสร็จ (ปักหมุดก่อน แล้วเรียงตามกำหนด) + ของที่ต้องเอาไป
+export function widgetData(doc, now = new Date()) {
+  const items = doc.items || [];
+  const order = { overdue: 0, today: 1, tomorrow: 2, later: 3, none: 4 };
+  const open = items
+    .filter((i) => i.type === 'homework' && !i.done)
+    .map((i) => ({ i, b: bucketOf(i, now) }))
+    .sort((x, y) => (y.i.widget ? 1 : 0) - (x.i.widget ? 1 : 0) || order[x.b] - order[y.b] || byDue(x.i, y.i));
+  const to = items.filter((i) => i.type === 'bring' && i.dir !== 'home');
+  return {
+    updatedAt: doc.updatedAt || 0,
+    today: todayLabel(now),
+    homework: {
+      count: open.length,
+      items: open.slice(0, 12).map(({ i, b }) => ({
+        title: i.title, meta: [i.subject, dueLabel(i, now)].filter(Boolean).join(' · '), bucket: b, pinned: !!i.widget,
+      })),
+    },
+    bring: {
+      done: to.filter((i) => i.done).length, total: to.length,
+      items: to.slice(0, 12).map((i) => ({ title: i.title, done: !!i.done })),
+    },
+  };
+}
