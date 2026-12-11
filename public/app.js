@@ -1,12 +1,15 @@
-import { initTasks } from './tasks.js';
 import { initBuzzer } from './buzzer.js';
+import { initPlanner } from './planner.js';
 
-const tabs = { tasks: document.getElementById('tab-tasks'), buzz: document.getElementById('tab-buzz') };
-document.querySelectorAll('nav button').forEach((b) =>
-  b.addEventListener('click', () => {
-    document.querySelectorAll('nav button').forEach((x) => x.classList.toggle('on', x === b));
-    for (const [k, el] of Object.entries(tabs)) el.classList.toggle('hidden', k !== b.dataset.tab);
-  })
-);
-initTasks();
+const $ = (id) => document.getElementById(id);
+initPlanner();
 initBuzzer();
+
+// สลับระหว่างหน้างาน กับหน้าแข่งกดปุ่ม
+const toggle = (buzz) => {
+  $('view-list').classList.toggle('hidden', buzz);
+  $('view-buzz').classList.toggle('hidden', !buzz);
+  $('fab').classList.toggle('hidden', buzz);
+};
+$('open-buzz').onclick = () => toggle(true);
+$('close-buzz').onclick = () => toggle(false);

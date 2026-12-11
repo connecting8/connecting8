@@ -2,27 +2,35 @@
 <html lang="th">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0f172a">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#F0FAF2">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" href="/icon.svg">
 <title>Connecting8</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/style.css">
 </head>
 <body>
 <main>
-  <section id="tab-tasks">
-    <h1>งานของฉัน</h1>
-    <form id="task-form" class="row">
-      <input id="task-title" placeholder="เพิ่มงาน เช่น ส่งรายงานวิทย์" required>
-      <input id="task-due" type="date" style="width:150px">
-      <button>เพิ่ม</button>
-    </form>
-    <div id="task-list"></div>
-  </section>
+  <div id="view-list">
+    <div class="top">
+      <div><small id="today"></small><h1 id="title"></h1></div>
+      <button class="icon-btn" id="open-buzz" aria-label="แข่งกดปุ่ม">⚡</button>
+    </div>
+    <div class="seg" id="seg">
+      <button data-tab="homework" class="on">การบ้าน</button>
+      <button data-tab="bring">ของที่ต้องเอาไป</button>
+    </div>
+    <div class="chips" id="filters"></div>
+    <div class="progress hidden" id="progress"><span id="progress-text"></span><button id="clear-bring">ล้างเครื่องหมาย</button></div>
+    <div id="list"></div>
+  </div>
 
-  <section id="tab-buzz" class="hidden">
-    <h1>แข่งกดปุ่ม</h1>
+  <div id="view-buzz" class="hidden">
+    <button class="back" id="close-buzz">‹ กลับ</button>
+    <h1>แข่งกดปุ่ม ⚡</h1>
+    <p class="msg">ใส่รหัสห้องที่ครูบอก</p>
     <form id="join-form">
       <div class="row"><input id="join-code" inputmode="numeric" placeholder="รหัสห้อง 4 หลัก" required></div>
       <div class="row"><input id="join-name" placeholder="ชื่อของคุณ" maxlength="20" required></div>
@@ -34,12 +42,33 @@
       <p class="msg" id="buzz-result"></p>
     </div>
     <p class="msg" id="join-error"></p>
-  </section>
+  </div>
 </main>
-<nav>
-  <button data-tab="tasks" class="on">📝 งาน</button>
-  <button data-tab="buzz">⚡ แข่งกดปุ่ม</button>
-</nav>
+
+<button id="fab" aria-label="เพิ่มรายการ">+</button>
+
+<div class="sheet hidden" id="sheet">
+  <form id="item-form">
+    <header>
+      <button type="button" id="cancel">ยกเลิก</button>
+      <b id="sheet-title">เพิ่มรายการ</b>
+      <button class="save">บันทึก</button>
+    </header>
+    <div class="seg" id="type-seg">
+      <button type="button" data-type="homework" class="on">การบ้าน</button>
+      <button type="button" data-type="bring">ของที่ต้องเอาไป</button>
+    </div>
+    <div class="field"><label for="f-title">ชื่อรายการ</label><input id="f-title" required maxlength="80"></div>
+    <div class="field" id="f-subject-wrap"><label>วิชา</label><div class="chips" id="f-subjects"></div></div>
+    <div class="field hidden" id="f-dir-wrap"><label>ทิศทาง</label>
+      <div class="chips" id="f-dir"><button type="button" class="chip on" data-dir="to">เอาไปโรงเรียน</button><button type="button" class="chip" data-dir="home">เอากลับบ้าน</button></div>
+    </div>
+    <div class="field"><label>กำหนด</label><div class="two"><input type="date" id="f-due"><input type="time" id="f-time"></div></div>
+    <div class="field"><label for="f-note">รายละเอียดเพิ่มเติม</label><textarea id="f-note"></textarea></div>
+    <label class="switch-row"><span>แสดงบนวิดเจ็ต</span><input type="checkbox" id="f-widget"></label>
+    <button type="button" class="del hidden" id="delete">ลบรายการ</button>
+  </form>
+</div>
 <script type="module" src="/app.js"></script>
 </body>
 </html>
