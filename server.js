@@ -21,7 +21,7 @@ const json = (res, code, body) => {
   res.end(JSON.stringify(body));
 };
 
-export function createApp({ dataDir = path.join(path.dirname(fileURLToPath(import.meta.url)), 'data') } = {}) {
+export function createApp({ dataDir = process.env.DATA_DIR || path.join(path.dirname(fileURLToPath(import.meta.url)), 'data') } = {}) {
   fs.mkdirSync(dataDir, { recursive: true });
   const fileOf = (key) => path.join(dataDir, `${key}.json`);
   const load = (key) => { try { return JSON.parse(fs.readFileSync(fileOf(key), 'utf8')); } catch { return null; } };
@@ -59,6 +59,7 @@ export function createApp({ dataDir = path.join(path.dirname(fileURLToPath(impor
 
 const server = http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
+  if (url.pathname === '/healthz') { res.writeHead(200, { 'Content-Type': 'text/plain' }); res.end('ok'); return; }
   if (url.pathname.startsWith('/api/')) return api(req, res, url);
   let p = decodeURIComponent(url.pathname);
   if (p === '/') p = '/index.html';

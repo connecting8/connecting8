@@ -1,0 +1,12 @@
+# Blueprint สำหรับ Render (https://render.com) — แผนฟรี
+services:
+  - type: web
+    name: connecting8
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
